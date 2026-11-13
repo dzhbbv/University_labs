@@ -19,6 +19,13 @@ int main(void) {
         arr[i] = int_random(a,b);
         fprintf(fp, "%d\t", arr[i]);
     }
+
+    int ans1 = min_mod_6(arr);
+    if (ans1 == -1) {
+        printf("Не найдено число кратное 6\n");
+        return 0;
+    }
+    
     fprintf(fp, "\n%d", min_mod_6(arr)+max_arr(arr));
     
     fclose(fp);
@@ -26,16 +33,16 @@ int main(void) {
 }
 
 int min_mod_6(int arr[N]) {
-    int ans = arr[0];
+    int ans;
     for (int i = 0; i < N; i++) {
         if (arr[i] % 6 == 0 && ans > arr[i]) {
             ans = arr[i];
         }
     }
-    if (ans % 6 != 0) {
-        printf("Не найдено число кратное 6\n");
-        exit(-1);
-    }
+
+    if (!ans)
+        return -1;
+
     return ans;
 }
 

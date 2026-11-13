@@ -43,10 +43,8 @@ int find_count(double arr[N][N]) {
 double find_sum(double arr[N][N]) {
     double summa = 0;
     for (int i = 0; i < N; i++) {
-        for (int j = 0; j < N; j++) {
-            if (i == j && arr[i][j] < 0) {
-                summa += arr[i][j];
-            }
+        if (arr[i][i] < 0) {
+            summa += arr[i][i];
         }
     }
     return summa;

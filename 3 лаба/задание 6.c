@@ -83,7 +83,7 @@ int find_max(int arr[N][M]) {
 double find_avg(int arr[N][M]) {
     int summa = 0, count = 0;
     for (int i = 0; i < N; i++) {
-        if ( i%2!=0 && i != 0 ) {
+        if ( i%2==0 ) {
             for (int j = 0; j < M; j++) {
                 summa += arr[i][j];
                 count++;
