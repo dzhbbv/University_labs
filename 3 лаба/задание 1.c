@@ -25,7 +25,8 @@ int main(void) {
         array_double[i] = frandom(c, d);
         printf("array_int[%d] = %d\t", i, array_int[i]);
         fprintf(fp, "array_int[%d] = %d;\tarray_double[%d] = %lf\n", i, array_int[i], i, array_double[i]);
-    }
+    } 
+    printf("\n");
     for (int i = 0; i < N; i++) {
         printf("array_double[%d] = %lf\t", i, array_double[i]);
     }
