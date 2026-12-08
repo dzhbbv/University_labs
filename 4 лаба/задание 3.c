@@ -1,20 +1,24 @@
 #include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
 #define N 5
 #define M 3
 
 void print_matrix(int arr[N][M]);
+int int_random(int s, int e);
 
 int main(void) {
+    srand(time(NULL));
     int minimum[N];
     int max_min = 0, nomer_stroki = -1;
 
-    int arr[N][M] = {
-        {16, 3, 4},
-        {24, -9, 7},
-        {5, 4, -6},
-        {-16, 23, 15},
-        {17, 9, -8}
-    };
+    int arr[N][M];
+    for (int i = 0; i < N; i++) {
+        for (int j = 0; j < M; j++) {
+            arr[i][j] = int_random(-50, 50);
+            printf("%4d");
+        } printf("\n");
+    }
 
     for (int i = 0; i < N; i++) {
         minimum[i] = arr[i][0];
@@ -58,4 +62,8 @@ void print_matrix(int arr[N][M]) {
             printf("%d ", arr[i][j]);
         printf("\n");
     }
+}
+
+int int_random(int s, int e) {
+    return rand() % (e - s + 1) + s;
 }

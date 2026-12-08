@@ -1,11 +1,20 @@
 #include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
 #define N 6
 
 void print_arr(int arr[N]);
-void sortirovka(int arr[N], int nachalo, int konec, int vozrastanie);
+int int_random(int s, int e);
+void bubble_sort(int arr[], int size);
+void bubble_sort_decrease(int arr[], int size);
 
 int main(void) {
-    int arr[N] = {8, 3, 12, 5, 1, 9};
+    srand(time(NULL));
+    int arr[N];
+    for (int i = 0; i < N; i++) {
+        arr[i] = int_random(-50, 50);
+    }
+
     int arr2[N];
 
     for (int i = 0; i < N; i++)
@@ -14,12 +23,12 @@ int main(void) {
     printf("\nИсходный массив:\n");
     print_arr(arr);
 
-    sortirovka(arr, 0, N, 1);
+    bubble_sort(arr, N);
     printf("Массив после сортировки по возрастанию:\n");
     print_arr(arr);
 
-    sortirovka(arr2, 0, N / 2, 1);
-    sortirovka(arr2, N / 2, N, 0);
+    bubble_sort(arr2, N/2);
+    bubble_sort_decrease(&arr2[N/2], N-N/2);
     printf("Первая половина по возрастанию, вторая по убыванию:\n");
     print_arr(arr2);
 
@@ -32,14 +41,34 @@ void print_arr(int arr[N]) {
     printf("\n");
 }
 
-void sortirovka(int arr[N], int nachalo, int konec, int vozrastanie) {
-    for (int i = nachalo; i < konec - 1; i++)
-        for (int j = nachalo; j < konec - 1 - (i - nachalo); j++) {
-            if ((vozrastanie && arr[j] > arr[j + 1]) ||
-                (!vozrastanie && arr[j] < arr[j + 1])) {
-                int temp = arr[j];
-                arr[j] = arr[j + 1];
-                arr[j + 1] = temp;
+void bubble_sort(int arr[], int size) {
+    for (int i = 0; i < size - 1; i++) {
+        int swapped = 0;
+        for (int j = 0; j < size - 1 - i; j++) {
+            if (arr[j] > arr[j+1]) {
+                int x = arr[j];
+                arr[j] = arr[j+1];
+                arr[j+1] = x;
+                swapped = 1;
             }
-        }
+        } if (!swapped) break;
+    }
+}
+
+void bubble_sort_decrease(int arr[], int size) {
+    for (int i = 0; i < size - 1; i++) {
+        int swapped = 0;
+        for (int j = 0; j < size - 1 - i; j++) {
+            if (arr[j] < arr[j+1]) {
+                int x = arr[j];
+                arr[j] = arr[j+1];
+                arr[j+1] = x;
+                swapped = 1;
+            }
+        } if (!swapped) break;
+    }
+}
+
+int int_random(int s, int e) {
+    return rand() % (e - s + 1) + s;
 }

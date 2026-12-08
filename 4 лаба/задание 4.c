@@ -1,18 +1,21 @@
 #include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
 #define N 5
 
+int int_random(int s, int e);
 void print_matrix(int arr[N][N]);
 void swap_strok(int arr[N][N], int stroka1, int stroka2);
 void swap_stolbca_i_stroki(int arr[N][N], int stolbec, int stroka);
 
 int main(void) {
-    int arr[N][N] = {
-        {12, 5, 8, 3, 17},
-        {4, 9, 15, 2, 11},
-        {7, 13, 1, 19, 6},
-        {10, 14, 18, 16, 20},
-        {21, 23, 25, 22, 24}
-    };
+    int arr[N][N];
+    for (int i = 0; i < N; i++) {
+        for (int j = 0; j < N; j++) {
+            arr[i][j] = int_random(-50, 50);
+            printf("%4d");
+        } printf("\n");
+    }
 
     printf("\nИсходный массив:\n");
     print_matrix(arr);
@@ -50,4 +53,8 @@ void swap_stolbca_i_stroki(int arr[N][N], int stolbec, int stroka) {
         arr[i][stolbec] = arr[stroka][i];
         arr[stroka][i] = temp;
     }
+}
+
+int int_random(int s, int e) {
+    return rand() % (e - s + 1) + s;
 }

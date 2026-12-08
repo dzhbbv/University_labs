@@ -1,26 +1,31 @@
 #include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
 #define N 5
 #define M 3
 
+int int_random(int s, int e);
 void print_arr(int arr[N]);
 void print_matrix(int arr[N][M]);
-void obratnaya_perestanovka(int arr[N]);
+void obratnaya_perestanovka(int arr[], int size);
 void obratnaya_perestanovka_stolbcov(int arr[N][M]);
 
 int main(void) {
-    int arr[N] = {1, 2, 3, 4, 5};
-    int arr2[N][M] = {
-        {1, 2, 3},
-        {4, 5, 6},
-        {7, 8, 9},
-        {10, 11, 12},
-        {13, 14, 15}
-    };
+    srand(time(NULL));
+    int arr[N];
+    int arr2[N][M];
+
+    for (int i = 0; i < N; i++) arr[i] = int_random(-50, 50);
+    for (int i = 0; i < N; i++) {
+        for (int j = 0; j < M; j++) {
+            arr2[i][j] = int_random(-50, 50);
+        }
+    }
 
     printf("Исходный одномерный массив:\n");
     print_arr(arr);
 
-    obratnaya_perestanovka(arr);
+    obratnaya_perestanovka(&arr[N/2], N - N/2);
     printf("После обратной перестановки:\n");
     print_arr(arr);
 
@@ -43,24 +48,32 @@ void print_arr(int arr[N]) {
 void print_matrix(int arr[N][M]) {
     for (int i = 0; i < N; i++) {
         for (int j = 0; j < M; j++)
-            printf("%d ", arr[i][j]);
+            printf("%4d ", arr[i][j]);
         printf("\n");
     }
 }
 
-void obratnaya_perestanovka(int arr[N]) {
-    for (int i = 0; i < N / 2; i++) {
+void obratnaya_perestanovka(int arr[], int size) {
+    for (int i = 0; i < size / 2; i++) {
         int temp = arr[i];
-        arr[i] = arr[N - 1 - i];
-        arr[N - 1 - i] = temp;
+        arr[i] = arr[size - 1 - i];
+        arr[size - 1 - i] = temp;
     }
 }
 
 void obratnaya_perestanovka_stolbcov(int arr[N][M]) {
-    for (int j = 0; j < M; j++)
-        for (int i = 0; i < N / 2; i++) {
-            int temp = arr[i][j];
-            arr[i][j] = arr[N - 1 - i][j];
+    int start = N / 2;
+    int count = N - start; 
+
+    for (int j = 0; j < M; j++) {
+        for (int i = 0; i < count / 2; i++) {
+            int temp = arr[start + i][j];
+            arr[start + i][j] = arr[N - 1 - i][j];
             arr[N - 1 - i][j] = temp;
         }
+    }
+}
+
+int int_random(int s, int e) {
+    return rand() % (e - s + 1) + s;
 }
