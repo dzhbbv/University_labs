@@ -44,7 +44,7 @@ int main(void) {
 
     printf("\nИсходный массив:\n");
     print_matrix(arr);
-    printf("\nМассив с произведениями справа:\n");
+    printf("\nНе исходный массив:\n");
     for (int i = 0; i < N; i++) {
         for (int j = 0; j < M; j++)
             printf("%8d", arr[i][j]);
@@ -63,7 +63,7 @@ int main(void) {
 void print_matrix(int arr[N][M]) {
     for (int i = 0; i < N; i++) {
         for (int j = 0; j < M; j++)
-            printf("%d ", arr[i][j]);
+            printf("%4d ", arr[i][j]);
         printf("\n");
     }
 }

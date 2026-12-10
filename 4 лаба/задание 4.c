@@ -9,6 +9,7 @@ void swap_strok(int arr[N][N], int stroka1, int stroka2);
 void swap_stolbca_i_stroki(int arr[N][N], int stolbec, int stroka);
 
 int main(void) {
+    srand(time(NULL));
     int arr[N][N];
     for (int i = 0; i < N; i++) {
         for (int j = 0; j < N; j++) {

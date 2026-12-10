@@ -16,19 +16,18 @@ int main(void) {
     for (int i = 0; i < N; i++) {
         for (int j = 0; j < M; j++) {
             arr[i][j] = int_random(-50, 50);
-            printf("%4d");
-        } printf("\n");
+        }
     }
 
     for (int i = 0; i < N; i++) {
         minimum[i] = arr[i][0];
 
-        for (int j = 1; j < M; j++)
+        for (int j = 1; j < M; j++) {
             if (arr[i][j] < minimum[i])
                 minimum[i] = arr[i][j];
+        }
 
-        if (minimum[i] < 0 &&
-            (nomer_stroki == -1 || minimum[i] > max_min)) {
+        if (minimum[i] < 0 && (nomer_stroki == -1 || minimum[i] > max_min)) {
             max_min = minimum[i];
             nomer_stroki = i;
         }
@@ -40,9 +39,9 @@ int main(void) {
     printf("\nПромежуточный массив минимальных отрицательных элементов:\n");
     for (int i = 0; i < N; i++) {
         if (minimum[i] >= 0)
-            printf("нет ");
+            printf(" - ");
         else
-            printf("%d ", minimum[i]);
+            printf("%4d", minimum[i]);
     }
     printf("\n");
 
@@ -59,7 +58,7 @@ int main(void) {
 void print_matrix(int arr[N][M]) {
     for (int i = 0; i < N; i++) {
         for (int j = 0; j < M; j++)
-            printf("%d ", arr[i][j]);
+            printf("%4d", arr[i][j]);
         printf("\n");
     }
 }

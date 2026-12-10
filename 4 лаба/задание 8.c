@@ -7,7 +7,7 @@
 int int_random(int s, int e);
 void print_matrix(int arr[N][M]);
 void sortirovka_stolbcov(int arr[N][M]);
-void bubble_sort_decrease(int arr[], int size);
+void bubble_sort_decrease(int a[], int n);
 
 int main(void) {
     srand(time(NULL));
@@ -36,18 +36,18 @@ void print_matrix(int arr[N][M]) {
     }
 }
 
-void bubble_sort_decrease(int arr[], int size) {
-    for (int i = 0; i < size - 1; i++) {
-        int swapped = 0;
-        for (int j = 0; j < size - 1 - i; j++) {
-            if (arr[j] < arr[j + 1]) {
+void bubble_sort_decrease(int arr[], int n){
+    int flag = 1;
+    while(flag) {
+        flag = 0;
+        for (int j = 0; j < (n - 1); j ++) {
+            if (arr[j] < arr[j+1]) {
                 int x = arr[j];
-                arr[j] = arr[j + 1];
-                arr[j + 1] = x;
-                swapped = 1;
+                arr[j] = arr[j+1];
+                arr[j+1] = x;
+                flag = 1;
             }
         }
-        if (!swapped) break;
     }
 }
 
