@@ -14,8 +14,7 @@ int main(void) {
     for (int i = 0; i < N; i++) {
         for (int j = 0; j < N; j++) {
             arr[i][j] = int_random(-50, 50);
-            printf("%4d");
-        } printf("\n");
+        } 
     }
 
     printf("\nИсходный массив:\n");

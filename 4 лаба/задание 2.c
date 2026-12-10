@@ -16,8 +16,7 @@ int main(void) {
     for (int i = 0; i < N; i++) {
         for (int j = 0; j < M; j++) {
             arr[i][j] = int_random(-50, 50);
-            printf("%4d");
-        } printf("\n");
+        } 
     }
 
     for (int i = 0; i < N; i++) {
