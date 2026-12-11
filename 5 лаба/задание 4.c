@@ -7,7 +7,7 @@ int main(void) {
     char str[300];
     int count = 0;
 
-    f = fopen("file4.txt", "r");
+    f = fopen("анлгоязычный текстовый файл небольшого объема.txt", "r");
 
     if (f == NULL) {
         printf("Ошибка открытия файла\n");

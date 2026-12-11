@@ -7,7 +7,7 @@ int main(void) {
     int lines = 0, words = 0;
     int letters = 0, in_word = 0;
 
-    f = fopen("file3.txt", "r");
+    f = fopen("анлгоязычный текстовый файл небольшого объема.txt", "r");
 
     if (f == NULL) {
         printf("Ошибка открытия файла\n");
@@ -38,10 +38,6 @@ int main(void) {
         words++;
     }
 
-    if (letters > 0 || in_word) {
-        /* Последнее слово уже учтено */
-    }
-
     rewind(f);
 
     int last = fgetc(f);
@@ -51,7 +47,7 @@ int main(void) {
 
     fclose(f);
 
-    f = fopen("file3.txt", "a");
+    f = fopen("анлгоязычный текстовый файл небольшого объема.txt", "a");
 
     if (f == NULL) {
         printf("Ошибка открытия файла\n");

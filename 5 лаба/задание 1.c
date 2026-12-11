@@ -9,11 +9,6 @@ int main(void) {
 
     f = fopen("file1.txt", "w");
 
-    if (f == NULL) {
-        printf("Ошибка открытия файла\n");
-        return 1;
-    }
-
     printf("Введите %d строк:\n", N);
 
     for (int i = 0; i < N; i++) {
@@ -38,8 +33,6 @@ int main(void) {
     }
 
     fclose(f);
-
-    printf("Данные записаны в файл.\n");
 
     return 0;
 }
