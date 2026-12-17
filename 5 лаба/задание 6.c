@@ -7,7 +7,13 @@ int main(void) {
     char str3[200];
 
     printf("Введите строку:\n");
-    scanf("%99s", str);
+    if (fgets(str, sizeof(str), stdin) == NULL) {
+        return 1;
+    }
+    int length = strlen(str);
+    if (length > 0 && str[length - 1] == '\n') {
+        str[length - 1] = '\0';
+    }
 
     strcpy(str2, str);
 

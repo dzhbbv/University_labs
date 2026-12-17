@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <string.h>
 #define N 3
 #define M 4
 
@@ -9,11 +10,23 @@ int main(void) {
 
     f = fopen("file1.txt", "w");
 
+    if (f == NULL) {
+        printf("Ошибка открытия файла\n");
+        return 1;
+    }
+
     printf("Введите %d строк:\n", N);
 
     for (int i = 0; i < N; i++) {
-        fgets(str, 100, stdin);
-        fprintf(f, "%s", str);
+        if (fgets(str, sizeof(str), stdin) == NULL) {
+            fclose(f);
+            return 1;
+        }
+        int length = strlen(str);
+        if (length > 0 && str[length - 1] == '\n') {
+            str[length - 1] = '\0';
+        }
+        fprintf(f, "%s%s", i == 0 ? "" : " ", str);
     }
 
     fclose(f);
@@ -28,7 +41,10 @@ int main(void) {
     printf("Введите %d дробных чисел:\n", M);
 
     for (int i = 0; i < M; i++) {
-        scanf("%lf", &x);
+        if (scanf("%lf", &x) != 1) {
+            fclose(f);
+            return 1;
+        }
         fprintf(f, " %.2lf", x);
     }
 

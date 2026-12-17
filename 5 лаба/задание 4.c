@@ -16,7 +16,10 @@ int main(void) {
 
     printf("Вторые половины строк:\n");
 
-    while (fgets(str, 300, f) != NULL) {
+    while (!feof(f)) {
+        if (fgets(str, sizeof(str), f) == NULL) {
+            break;
+        }
         int n = strlen(str);
 
         if (n > 0 && str[n - 1] == '\n') {
@@ -27,7 +30,7 @@ int main(void) {
         int vowels = 0, consonants = 0;
 
         for (int i = 0; i < n; i++) {
-            char ch = tolower(str[i]);
+            char ch = tolower((unsigned char)str[i]);
 
             if (i < half) {
                 if (ch == 'a' || ch == 'e' || ch == 'i' ||
@@ -50,6 +53,12 @@ int main(void) {
         if (vowels > 3 && consonants < 4) {
             count++;
         }
+    }
+
+    if (ferror(f)) {
+        printf("Ошибка чтения файла\n");
+        fclose(f);
+        return 1;
     }
 
     fclose(f);

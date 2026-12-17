@@ -8,7 +8,13 @@ int main(void) {
     printf("Введите названия %d пород собак:\n", N);
 
     for (int i = 0; i < N; i++) {
-        scanf("%49s", arr[i]);
+        if (fgets(arr[i], sizeof(arr[i]), stdin) == NULL) {
+            return 1;
+        }
+        int length = strlen(arr[i]);
+        if (length > 0 && arr[i][length - 1] == '\n') {
+            arr[i][length - 1] = '\0';
+        }
     }
 
     printf("\nПороды с количеством символов <= 5:\n");

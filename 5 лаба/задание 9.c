@@ -21,7 +21,10 @@ int main(void) {
         return 1;
     }
 
-    while (fgets(str, 500, f1) != NULL) {
+    while (!feof(f1)) {
+        if (fgets(str, sizeof(str), f1) == NULL) {
+            break;
+        }
         int n = strlen(str);
 
         if (n > 0 && str[n - 1] == '\n') {
@@ -32,6 +35,13 @@ int main(void) {
             fputs(str, f2);
             count++;
         }
+    }
+
+    if (ferror(f1)) {
+        printf("Ошибка чтения исходного файла\n");
+        fclose(f1);
+        fclose(f2);
+        return 1;
     }
 
     fclose(f1);

@@ -2,7 +2,7 @@
 
 int main(void) {
     FILE *f;
-    char ch;
+    int ch;
     int count = 0;
 
     f = fopen("анлгоязычный текстовый файл небольшого объема.txt", "r");
@@ -14,12 +14,22 @@ int main(void) {
 
     printf("Каждый второй символ файла:\n");
 
-    while ((ch = fgetc(f)) != EOF) {
+    while (!feof(f)) {
+        ch = fgetc(f);
+        if (ch == EOF) {
+            break;
+        }
         count++;
 
         if (count % 2 == 0) {
-            printf("%2c", ch);
+            putchar(ch);
         }
+    }
+
+    if (ferror(f)) {
+        printf("Ошибка чтения файла\n");
+        fclose(f);
+        return 1;
     }
 
     fclose(f);

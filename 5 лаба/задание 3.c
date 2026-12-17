@@ -1,11 +1,12 @@
 #include <stdio.h>
 #include <ctype.h>
+#include <string.h>
 
 int main(void) {
     FILE *f;
-    char ch;
+    char str[4096];
+    char token[4096];
     int lines = 0, words = 0;
-    int letters = 0, in_word = 0;
 
     f = fopen("анлгоязычный текстовый файл небольшого объема.txt", "r");
 
@@ -14,35 +15,52 @@ int main(void) {
         return 1;
     }
 
-    while ((ch = fgetc(f)) != EOF) {
-
-        if (ch == '\n') {
-            lines++;
+    int unfinished_line = 0;
+    while (!feof(f)) {
+        if (fgets(str, sizeof(str), f) == NULL) {
+            break;
         }
-
-        if (isalpha((unsigned char)ch)) {
-            letters++;
-            in_word = 1;
-        }
-        else {
-            if (in_word && letters % 2 == 0) {
-                words++;
+        int length = strlen(str);
+        if (length > 0) {
+            unfinished_line = str[length - 1] != '\n';
+            if (!unfinished_line) {
+                lines++;
             }
-
-            letters = 0;
-            in_word = 0;
         }
     }
-
-    if (in_word && letters % 2 == 0) {
-        words++;
+    if (ferror(f)) {
+        printf("Ошибка чтения файла\n");
+        fclose(f);
+        return 1;
     }
+
+    lines += unfinished_line;
 
     rewind(f);
 
-    int last = fgetc(f);
-    if (last != EOF) {
-        fseek(f, -1, SEEK_END);
+    while (!feof(f)) {
+        if (fscanf(f, "%4095s", token) != 1) {
+            break;
+        }
+        int letters = 0;
+        for (int i = 0; ; i++) {
+            if (isalpha((unsigned char)token[i])) {
+                letters++;
+            } else {
+                if (letters > 0 && letters % 2 == 0) {
+                    words++;
+                }
+                letters = 0;
+            }
+            if (token[i] == '\0') {
+                break;
+            }
+        }
+    }
+    if (ferror(f)) {
+        printf("Ошибка чтения файла\n");
+        fclose(f);
+        return 1;
     }
 
     fclose(f);
@@ -54,7 +72,10 @@ int main(void) {
         return 1;
     }
 
-    fprintf(f, "\nКоличество строк: %d", lines);
+    if (unfinished_line) {
+        fputc('\n', f);
+    }
+    fprintf(f, "Количество строк: %d", lines);
     fprintf(f, "\nКоличество слов с четным количеством букв: %d\n", words);
 
     fclose(f);

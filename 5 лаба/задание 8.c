@@ -1,70 +1,70 @@
 #include <stdio.h>
 #include <string.h>
-#include <ctype.h>
+
+int is_letter(char ch) {
+    return (ch >= 'a' && ch <= 'z') || (ch >= 'A' && ch <= 'Z');
+}
+
+int same_word(const char *first, const char *second) {
+    int i = 0;
+    while (first[i] != '\0' && first[i] == second[i]) {
+        i++;
+    }
+    return first[i] == second[i];
+}
 
 int main(void) {
-    FILE *f;
-    char text[5000];
+    char token[4096];
     char word[100];
     int count1 = 0, count2 = 0;
 
-    f = fopen("анлгоязычный текстовый файл небольшого объема.txt", "r");
-
+    FILE *f = fopen("анлгоязычный текстовый файл небольшого объема.txt", "r");
     if (f == NULL) {
         printf("Ошибка открытия файла\n");
         return 1;
     }
 
-    int n = fread(text, 1, 4999, f);
-    text[n] = '\0';
+    printf("Введите слово для поиска:\n");
+    if (scanf("%99s", word) != 1) {
+        fclose(f);
+        return 1;
+    }
 
+    while (!feof(f)) {
+        if (fscanf(f, "%4095s", token) != 1) {
+            break;
+        }
+
+        char *current = token;
+        while (*current != '\0') {
+            if (!is_letter(*current)) {
+                current++;
+                continue;
+            }
+
+            char *start = current;
+            while (is_letter(*current)) {
+                current++;
+            }
+            if (*current != '\0') {
+                *current = '\0';
+                current++;
+            }
+
+            count1 += strcmp(start, word) == 0;
+            count2 += same_word(start, word);
+        }
+    }
+
+    if (ferror(f)) {
+        printf("Ошибка чтения файла\n");
+        fclose(f);
+        return 1;
+    }
     fclose(f);
 
-    printf("Введите слово для поиска:\n");
-    scanf("%99s", word);
-
-    char *p = text;
-
-    while ((p = strstr(p, word)) != NULL) {
-
-        if ((p == text || !isalpha((unsigned char)p[-1])) &&
-            !isalpha((unsigned char)p[strlen(word)])) {
-            count1++;
-        }
-
-        p++;
-    }
-
-    int len = 0;
-
-    while (word[len] != '\0') {
-        len++;
-    }
-
-    for (int i = 0; text[i] != '\0'; i++) {
-        int j = 0;
-
-        if (i > 0 && ((text[i - 1] >= 'a' && text[i - 1] <= 'z') ||
-                      (text[i - 1] >= 'A' && text[i - 1] <= 'Z'))) {
-            continue;
-        }
-
-        while (j < len && text[i + j] == word[j]) {
-            j++;
-        }
-
-        if (j == len) {
-            char next = text[i + len];
-
-            if (!((next >= 'a' && next <= 'z') ||
-                  (next >= 'A' && next <= 'Z'))) {
-                count2++;
-            }
-        }
-    }
-
     printf("\nС использованием стандартных функций: %d\n", count1);
-    printf("Без стандартных функций: %d\n", count2);
+    printf("Без стандартных строковых функций: %d\n", count2);
 
     return 0;
 }
