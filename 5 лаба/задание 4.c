@@ -17,7 +17,8 @@ int main(void) {
     printf("Вторые половины строк:\n");
 
     while (!feof(f)) {
-        if (fgets(str, sizeof(str), f) == NULL) {
+        char *line = fgets(str, sizeof(str), f);
+        if (line == NULL) {
             break;
         }
         int n = strlen(str);

@@ -25,13 +25,15 @@ int main(void) {
     }
 
     printf("Введите слово для поиска:\n");
-    if (scanf("%99s", word) != 1) {
+    int read = scanf("%99s", word);
+    if (read != 1) {
         fclose(f);
         return 1;
     }
 
     while (!feof(f)) {
-        if (fscanf(f, "%4095s", token) != 1) {
+        int read = fscanf(f, "%4095s", token);
+        if (read != 1) {
             break;
         }
 

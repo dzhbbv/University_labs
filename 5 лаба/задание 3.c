@@ -17,7 +17,8 @@ int main(void) {
 
     int unfinished_line = 0;
     while (!feof(f)) {
-        if (fgets(str, sizeof(str), f) == NULL) {
+        char *line = fgets(str, sizeof(str), f);
+        if (line == NULL) {
             break;
         }
         int length = strlen(str);
@@ -39,7 +40,8 @@ int main(void) {
     rewind(f);
 
     while (!feof(f)) {
-        if (fscanf(f, "%4095s", token) != 1) {
+        int read = fscanf(f, "%4095s", token);
+        if (read != 1) {
             break;
         }
         int letters = 0;

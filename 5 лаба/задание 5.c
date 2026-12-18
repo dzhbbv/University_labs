@@ -8,7 +8,8 @@ int main(void) {
     printf("Введите названия %d пород собак:\n", N);
 
     for (int i = 0; i < N; i++) {
-        if (fgets(arr[i], sizeof(arr[i]), stdin) == NULL) {
+        char *line = fgets(arr[i], sizeof(arr[i]), stdin);
+        if (line == NULL) {
             return 1;
         }
         int length = strlen(arr[i]);

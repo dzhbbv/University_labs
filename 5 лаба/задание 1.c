@@ -18,7 +18,8 @@ int main(void) {
     printf("Введите %d строк:\n", N);
 
     for (int i = 0; i < N; i++) {
-        if (fgets(str, sizeof(str), stdin) == NULL) {
+        char *line = fgets(str, sizeof(str), stdin);
+        if (line == NULL) {
             fclose(f);
             return 1;
         }
@@ -41,7 +42,8 @@ int main(void) {
     printf("Введите %d дробных чисел:\n", M);
 
     for (int i = 0; i < M; i++) {
-        if (scanf("%lf", &x) != 1) {
+        int read = scanf("%lf", &x);
+        if (read != 1) {
             fclose(f);
             return 1;
         }

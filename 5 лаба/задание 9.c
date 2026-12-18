@@ -22,7 +22,8 @@ int main(void) {
     }
 
     while (!feof(f1)) {
-        if (fgets(str, sizeof(str), f1) == NULL) {
+        char *line = fgets(str, sizeof(str), f1);
+        if (line == NULL) {
             break;
         }
         int n = strlen(str);

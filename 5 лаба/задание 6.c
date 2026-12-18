@@ -7,7 +7,8 @@ int main(void) {
     char str3[200];
 
     printf("Введите строку:\n");
-    if (fgets(str, sizeof(str), stdin) == NULL) {
+    char *line = fgets(str, sizeof(str), stdin);
+    if (line == NULL) {
         return 1;
     }
     int length = strlen(str);
