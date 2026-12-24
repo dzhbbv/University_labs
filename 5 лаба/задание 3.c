@@ -40,7 +40,7 @@ int main(void) {
     rewind(f);
 
     while (!feof(f)) {
-        int read = fscanf(f, "%4095s", token);
+        int read = fscanf(f, "%s", token);
         if (read != 1) {
             break;
         }

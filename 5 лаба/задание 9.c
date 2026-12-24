@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include <string.h>
-
+k
 int main(void) {
     FILE *f1, *f2;
     char str[500];

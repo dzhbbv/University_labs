@@ -14,7 +14,7 @@ int same_word(const char *first, const char *second) {
 }
 
 int main(void) {
-    char token[4096];
+    char token[1488];
     char word[100];
     int count1 = 0, count2 = 0;
 
@@ -25,7 +25,7 @@ int main(void) {
     }
 
     printf("Введите слово для поиска:\n");
-    int read = scanf("%99s", word);
+    int read = scanf("%s", word);
     if (read != 1) {
         fclose(f);
         return 1;
